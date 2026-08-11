@@ -10,10 +10,10 @@ namespace RplidarNetCore
 
             String port;
             while(true){
-                Console.WriteLine("input COM port:");
-                var comport = Console.ReadLine().ToUpper();
+                Console.WriteLine("input serial port:");
+                var comport = Console.ReadLine();
                 int p = 0;
-                if(comport.StartsWith("COM") && comport.Length ==4 && int.TryParse(comport.Substring(3),out p)){
+                if((comport.StartsWith("COM", StringComparison.OrdinalIgnoreCase) && comport.Length == 4 && int.TryParse(comport.Substring(3), out p)) || comport.StartsWith("/dev/", StringComparison.OrdinalIgnoreCase)){
                     port = comport;
                     break;
                 }
